@@ -126,8 +126,8 @@ static void navigate_touch(void) {
     hidTouchRead(&touch);
     if (touch.px == 0 && touch.py == 0) return;
 
-    /* Five equal-width touch targets across the lower screen. */
-    unsigned int index = (unsigned int)touch.px * PAGE_COUNT / 320;
+    /* Five vertically stacked touch targets on the lower screen. */
+    unsigned int index = (unsigned int)touch.py * PAGE_COUNT / 240;
     if (index >= PAGE_COUNT) index = PAGE_COUNT - 1;
     current_page = (Page)index;
     draw_ui();
