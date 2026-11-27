@@ -1,0 +1,29 @@
+name: Build XAVRX-PS2
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build 3DSX
+        run: |
+          make
+          test -s build/xavrx-ps2.3dsx
+
+      - name: Upload 3DSX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xavrx-ps2-3dsx
+          path: build/xavrx-ps2.3dsx
+          if-no-files-found: error
